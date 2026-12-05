@@ -11,17 +11,24 @@ import com.nordstrom.automation.selenium.support.Coordinators;
 /**
  * This class models the session details page of the <b>Lightning Conference</b> example site.
  */
-public class SessionDetailsPage extends AppPage implements DetectsLoadCompletion {
+public class SessionDetailsPage extends AppPage implements DetectsLoadCompletion<SessionDetailsPage> {
 
     private SessionDetails sessionDetails;
     private final Coordinator<WebElement> detailsVisible;
 
+    /**
+     * Constructor for main view context
+     *
+     * @param driver driver object
+     */
     public SessionDetailsPage(WebDriver driver) {
         super(driver);
         detailsVisible = Coordinators.visibilityOfElementLocated(Using.SESSION_DETAILS.locator);
     }
 
+    /** This enumeration defines element locator constants for this page. */
     protected enum Using implements ByEnum {
+        /** session details component */
         SESSION_DETAILS(By.cssSelector("my-session-details"));
         
         private By locator;

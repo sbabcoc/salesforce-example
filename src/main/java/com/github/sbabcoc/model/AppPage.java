@@ -14,6 +14,11 @@ public abstract class AppPage extends Page {
     
     private AppRoot appRoot;
 
+    /**
+     * Constructor for main view context
+     *
+     * @param driver driver object
+     */
     public AppPage(WebDriver driver) {
         super(driver);
     }
@@ -35,6 +40,12 @@ public abstract class AppPage extends Page {
      */
     public static class AppRoot extends ShadowRoot {
 
+        /**
+         * Constructor for component by locator
+         *
+         * @param locator component context element locator
+         * @param parent component parent container
+         */
         public AppRoot(By locator, ComponentContainer parent) {
             super(locator, parent);
         }

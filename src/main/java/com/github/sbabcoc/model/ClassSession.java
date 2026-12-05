@@ -4,7 +4,6 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import org.openqa.selenium.By;
-import org.openqa.selenium.SearchContext;
 import org.openqa.selenium.WebElement;
 
 import com.nordstrom.automation.selenium.model.ComponentContainer;
@@ -17,18 +16,35 @@ import com.nordstrom.automation.selenium.model.RobustWebElement;
  */
 public class ClassSession extends PageComponent {
 
+    /**
+     * Constructor for component by locator
+     *
+     * @param locator component context element locator
+     * @param parent component parent container
+     */
     public ClassSession(By locator, ComponentContainer parent) {
         super(locator, parent);
     }
     
+    /**
+     * Constructor for component by context element
+     *
+     * @param element component context element
+     * @param parent component parent container
+     */
     public ClassSession(RobustWebElement element, ComponentContainer parent) {
         super(element, parent);
     }
     
+    /** This enumeration defines element locator constants for this component. */
     protected enum Using implements ByEnum {
+        /** class session title */
         CLASS_TITLE(By.cssSelector("p.title")),
+        /** class session time */
         CLASS_TIME(By.cssSelector("p.time")),
+        /** class session room */
         CLASS_ROOM(By.cssSelector("p.room")),
+        /** class session speaker pictures */
         SPEAKER(By.cssSelector("div.speaker-pictures img"));
         
         private By locator;
@@ -49,7 +65,7 @@ public class ClassSession extends PageComponent {
      * @return class session title
      */
     public String getTitle() {
-        return (String) getKey(this);
+        return (String) getKey((RobustWebElement) getWrappedElement());
     }
     
     /**
@@ -91,7 +107,7 @@ public class ClassSession extends PageComponent {
      * @param context class session component context
      * @return class session key
      */
-    public static Object getKey(SearchContext context) {
+    public static Object getKey(RobustWebElement context) {
         return context.findElement(Using.CLASS_TITLE.locator).getText();
     }
 

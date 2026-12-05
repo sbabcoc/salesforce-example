@@ -1,7 +1,6 @@
 package com.github.sbabcoc.model;
 
 import org.openqa.selenium.By;
-import org.openqa.selenium.SearchContext;
 import com.nordstrom.automation.selenium.core.ByType;
 import com.nordstrom.automation.selenium.core.JsUtility;
 import com.nordstrom.automation.selenium.model.ComponentContainer;
@@ -16,17 +15,33 @@ public class SpeakerCard extends ShadowRoot {
     private static final String EXTRACT_BLURB = 
             "return arguments[0].querySelector(arguments[1]).lastChild.textContent;";
 
+    /**
+     * Constructor for component by locator
+     *
+     * @param locator component context element locator
+     * @param parent component parent container
+     */
     public SpeakerCard(By locator, ComponentContainer parent) {
         super(locator, parent);
     }
     
+    /**
+     * Constructor for component by context element
+     *
+     * @param element component context element
+     * @param parent component parent container
+     */
     public SpeakerCard(RobustWebElement element, ComponentContainer parent) {
         super(element, parent);
     }
 
+    /** This enumeration defines element locator constants for this component. */
     protected enum Using implements ByEnum {
+        /** speaker name */
         TITLE(By.cssSelector("p.title")),
+        /** speaker e-mail address */
         EMAIL(By.cssSelector("p.email")),
+        /** speaker card body */
         CARD(By.cssSelector("div.card"));
         
         private By locator;
@@ -47,7 +62,7 @@ public class SpeakerCard extends ShadowRoot {
      * @return speaker card title
      */
     public String getTitle() {
-        return (String) getKey(this);
+        return (String) getKey((RobustWebElement) getWrappedElement());
     }
     
     /**
@@ -79,7 +94,7 @@ public class SpeakerCard extends ShadowRoot {
      * @param context speaker card component context
      * @return speaker card key
      */
-    public static Object getKey(SearchContext context) {
+    public static Object getKey(RobustWebElement context) {
         return getShadowRoot(context).findElement(Using.TITLE.locator).getText();
     }
 

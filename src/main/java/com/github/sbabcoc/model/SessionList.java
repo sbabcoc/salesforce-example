@@ -12,12 +12,21 @@ import com.nordstrom.automation.selenium.model.ShadowRoot;
  */
 public class SessionList extends ShadowRoot {
 
+    /**
+     * Constructor for component by locator
+     *
+     * @param locator component context element locator
+     * @param parent component parent container
+     */
     public SessionList(By locator, ComponentContainer parent) {
         super(locator, parent);
     }
 
+    /** This enumeration defines element locator constants for this component. */
     protected enum Using implements ByEnum {
+        /** session search field */
         SEARCH_FIELD(By.cssSelector("input[type=search]")),
+        /** class session entries */
         CLASS_SESSION(By.cssSelector("a.session"));
         
         private By locator;
