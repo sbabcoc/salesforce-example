@@ -64,10 +64,10 @@
       <groupId>com.nordstrom.ui-tools</groupId>
       <artifactId>selenium-foundation</artifactId>
     </dependency>
-      <dependency>
-        <groupId>com.nordstrom.ui-tools</groupId>
-        <artifactId>selenium-grid-manager</artifactId>
-      </dependency>
+    <dependency>
+      <groupId>com.nordstrom.ui-tools</groupId>
+      <artifactId>selenium-grid-manager</artifactId>
+    </dependency>
   </dependencies>
   
   <build>
