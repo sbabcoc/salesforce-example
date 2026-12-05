@@ -12,15 +12,27 @@ import com.nordstrom.automation.selenium.model.ShadowRoot;
  */
 public class SessionDetails extends ShadowRoot {
 
+    /**
+     * Constructor for component by locator
+     *
+     * @param locator component context element locator
+     * @param parent component parent container
+     */
     public SessionDetails(By locator, ComponentContainer parent) {
         super(locator, parent);
     }
 
+    /** This enumeration defines element locator constants for this component. */
     protected enum Using implements ByEnum {
+        /** session title */
         CLASS_TITLE(By.cssSelector("h2")),
+        /** session time */
         CLASS_TIME(By.cssSelector("p.time")),
+        /** session room */
         CLASS_ROOM(By.cssSelector("p.room")),
+        /** session abstract */
         ABSTRACT(By.cssSelector("div.abstract")),
+        /** session speaker cards */
         SPEAKER(By.cssSelector("div.speaker-list my-speaker-card"));
         
         private By locator;

@@ -10,11 +10,18 @@ public class LightningConferenceRoot extends AppPage {
     
     private SessionList sessionList;
 
+    /**
+     * Constructor for main view context
+     *
+     * @param driver driver object
+     */
     public LightningConferenceRoot(WebDriver driver) {
         super(driver);
     }
     
+    /** This enumeration defines element locator constants for this page. */
     protected enum Using implements ByEnum {
+        /** session list component */
         SESSION_LIST(By.cssSelector("my-session-list"));
         
         private By locator;
